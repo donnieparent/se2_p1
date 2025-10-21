@@ -26,12 +26,11 @@
 <body>
    <h1>Course Catalog</h1>
 
-   <form class="row" th:action="@{/catalog}" method="get">
+   <form class="row" th:action="@{/courses}" method="get">
       <label for="semesterId">Semester</label>
       <select id="semesterId" name="semesterId" required>
-         <option th:each="s : ${semesters}" th:value="${s.id}" th:selected="${selectedSemesterId} == ${s.id}"
+         <option th:each="s : ${semesters}" th:value="${s.id}" th:selected="${selectedSemesterId} == ${s.id} + ''"
             th:text="${s.code} + ' — ' + ${s.name}">
-            FA25 — Fall 2025
          </option>
       </select>
       <button type="submit">View courses</button>

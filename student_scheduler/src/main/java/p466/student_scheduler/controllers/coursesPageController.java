@@ -8,17 +8,17 @@ import p466.student_scheduler.services.CourseService;
 import p466.student_scheduler.services.SemesterService;
 
 @Controller
-public class CatalogPageController {
+public class coursesPageController {
    private final SemesterService semesterService;
    private final CourseService courseService;
 
-   public CatalogPageController(SemesterService semesterService, CourseService courseService) {
+   public coursesPageController(SemesterService semesterService, CourseService courseService) {
       this.semesterService = semesterService;
       this.courseService = courseService;
    }
 
-   @GetMapping("/catalog")
-   public String catalog(@RequestParam("semesterId") Long semesterId, Model model) {
+   @GetMapping("/courses")
+   public String courses(@RequestParam("semesterId") Long semesterId, Model model) {
       var semester = semesterService.findById(semesterId);
       if (semester == null) {
          return "redirect:/semesters";
@@ -26,6 +26,6 @@ public class CatalogPageController {
       model.addAttribute("selectedSemester", semester);
       model.addAttribute("selectedSemesterId", semesterId);
       model.addAttribute("courses", courseService.findAllBySemesterId(semesterId));
-      return "catalog"; // templates/catalog.html (courses list view)
+      return "courses"; // templates/courses.html (courses list view)
    }
 }

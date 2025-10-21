@@ -53,6 +53,7 @@ SELECT s.id, meet.days, meet.start_time::time, meet.end_time::time, meet.loc, me
 FROM meet
 JOIN section s ON s.section_number = meet.num;
 
--- TODO: encrypt password
 INSERT INTO student(uid, username, email, first_name, last_name, password)
-VALUES (0000000000, 'teststudent', 'teststudent@iu.edu', 'Test', 'Student', 'password');
+VALUES (0000000000, 'username', 'teststudent@iu.edu', 'Test', 'Student', '$2a$10$e3B2dcHmXtltK9z6HwZ1xO9pqPaYlE10Mqn.5XvlIZY2u2hThjGoa')
+ON CONFLICT (uid) DO UPDATE
+  SET password = EXCLUDED.password;
