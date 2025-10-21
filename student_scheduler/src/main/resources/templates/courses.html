@@ -1,0 +1,53 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+
+<head>
+   <meta charset="utf-8" />
+   <title th:text="'Courses — ' + (${selectedSemester} != null ? ${selectedSemester.code} : '')">Courses</title>
+   <style>
+      body {
+         font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial;
+         margin: 2rem
+      }
+
+      .muted {
+         color: #6b7280
+      }
+
+      ul {
+         padding-left: 1.1rem
+      }
+
+      li {
+         margin: .25rem 0
+      }
+
+      a {
+         text-decoration: none;
+         color: #111827
+      }
+
+      a:hover {
+         text-decoration: underline
+      }
+   </style>
+</head>
+
+<body>
+   <p><a th:href="@{/semesters}">← Choose another semester</a></p>
+
+   <h1>
+      <span th:text="${selectedSemester != null ? selectedSemester.name : 'Courses'}">Courses</span>
+      <span class="muted" th:text="'(' + ${selectedSemester.code} + ')'"> (SP26)</span>
+   </h1>
+
+   <div th:if="${#lists.isEmpty(courses)}">No courses are offered for this semester.</div>
+
+   <ul th:if="${!#lists.isEmpty(courses)}">
+      <li th:each="c : ${courses}">
+         <span th:text="${c.code} + ' — ' + ${c.title}">CSCI-C212 — Intro to Software Systems</span>
+      </li>
+   </ul>
+</body>
+
+</html>

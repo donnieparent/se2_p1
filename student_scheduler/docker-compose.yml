@@ -1,0 +1,54 @@
+version: "3.9"
+
+services:
+  db:
+    image: postgres:16
+    container_name: uni_db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: university
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d university"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: uni_app
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      # Spring DataSource (use service name "db" as hostname)
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/university
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: postgres
+
+      # Ensure schema.sql then data.sql run in the container
+      SPRING_SQL_INIT_MODE: always
+      SPRING_SQL_INIT_ENCODING: UTF-8
+
+      # We want our DDL from schema.sql, not Hibernate
+      SPRING_JPA_HIBERNATE_DDL_AUTO: none
+
+      # Optional: helpful logs:
+      SPRING_JPA_SHOW_SQL: "true"
+      LOGGING_LEVEL_ORG_SPRINGFRAMEWORK_JDBC_CORE: DEBUG
+    ports:
+      - "8080:8080"
+    # Allow a little more memory headroom if needed
+    # deploy:
+    #   resources:
+    #     limits:
+    #       memory: 512M
+
+volumes:
+  pgdata:
